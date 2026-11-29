@@ -37,4 +37,4 @@ v1.4.0 新增辅助规则：
 
 v1.6.0 的[难度规则](CampaignDifficulty.cs)和[恢复、收入与运金](CampaignEconomy.cs)供查阅。
 
-v1.7.0 的[继位判定](RulerSuccession.cs)、[任职加成](OfficerRoleRules.cs)和[候选列表](OfficerRoleLabel.cs)可与上面的旗帜、搜将规则对照阅读。
+[继位判定](RulerSuccession.cs)处理君主被俘后势力如何延续。[自动任命与加成](OfficerRoleRules.cs)说明 v1.7.1 如何在调将时选出主将、太守，以及怎样按现任武将计算行军速度和年税。v1.7.0 的[手动任命列表](https://github.com/SCUliujiacheng/sanguo-ai-enhanced/blob/v1.7.0/src/OfficerRoleLabel.cs)保存在上一版中。

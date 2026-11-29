@@ -24,30 +24,9 @@ public static class RulerSuccession
             return;
         }
         kingdom.generalIdx = successor;
-        GeneralInfo elected = world.GetGeneralInfo(successor);
-        if (elected.city >= 0)
-        {
-            CityInfo city = world.GetCityInfo(elected.city);
-            if (!HasAppointee(world, city.generals, city.prefect, faction)) city.prefect = successor;
-        }
-        else
-        {
-            foreach (ArmyInfo army in world.armys)
-            {
-                if (army.king != faction || !army.generals.Contains(successor)) continue;
-                if (!HasAppointee(world, army.generals, army.commander, faction)) army.commander = successor;
-                break;
-            }
-        }
         if (!object.ReferenceEquals(noticeWorld, world)) ResetNotices();
         noticeWorld = world;
         notices.Add(new KeyValuePair<int, int>(captured, successor));
-    }
-
-    private static bool HasAppointee(Informations world, List<int> roster, int id, int faction)
-    {
-        GeneralInfo officer = world.GetGeneralInfo(id);
-        return officer != null && officer.king == faction && officer.prisonerIdx < 0 && roster.Contains(id);
     }
 
     private static int FindSuccessor(Informations world, int faction, int captured)

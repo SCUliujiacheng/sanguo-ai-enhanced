@@ -9,52 +9,78 @@ public static class OfficerRoleRules
         return (attribute / 10 - 6) * 5;
     }
 
-    private static GeneralInfo Appointee(int king, List<int> roster, int officer)
+    // A city and an army may both temporarily reference the same officer during
+    // a transfer. Check their current posting as well as their roster membership.
+    private static int BestOfficer(int king, List<int> roster, int incumbent, CityInfo city)
     {
         Informations world = Informations.Instance;
-        if (king < 0 || king >= world.kingNum || roster == null || !roster.Contains(officer))
-            return null;
-        GeneralInfo general = world.GetGeneralInfo(officer);
-        return general != null && general.king == king && general.prisonerIdx == -1 ? general : null;
+        if (roster == null || king < 0 || king > world.kingNum) return -1;
+        int best = -1;
+        int bestStat = int.MinValue;
+        foreach (int id in roster)
+        {
+            GeneralInfo officer = world.GetGeneralInfo(id);
+            if (officer == null || officer.king != king || officer.prisonerIdx != -1) continue;
+            if (city == null ? officer.city != -1 : world.GetCityInfo(officer.city) != city) continue;
+            int stat = city == null ? officer.strength : officer.intellect;
+            if (best < 0 || stat > bestStat ||
+                (stat == bestStat && (id == incumbent || (best != incumbent && id < best))))
+            {
+                best = id;
+                bestStat = stat;
+            }
+        }
+        return best;
+    }
+
+    public static int ChooseCommander(ArmyInfo army)
+    {
+        if (army == null) return -1;
+        int officer = BestOfficer(army.king, army.generals, army.commander, null);
+        army.commanderSlot = officer < 0 ? -1 : army.generals.IndexOf(officer);
+        return officer;
+    }
+
+    public static int ChoosePrefect(CityInfo city)
+    {
+        return city == null ? -1 : BestOfficer(city.king, city.generals, city.prefect, city);
+    }
+
+    public static void InitializeOpening(Informations world)
+    {
+        for (int i = 0; i < world.cityNum; i++)
+        {
+            CityInfo city = world.GetCityInfo(i);
+            if (city != null) city.prefect = ChoosePrefect(city);
+        }
     }
 
     public static float MarchSpeed(float baseSpeed, ArmyInfo army)
     {
-        if (army == null) return baseSpeed;
-        GeneralInfo commander = Appointee(army.king, army.generals, army.commander);
-        if (commander == null || commander.city >= 0) return baseSpeed;
+        Informations world = Informations.Instance;
+        if (army == null || army.king < 0 || army.king >= world.kingNum) return baseSpeed;
+        if (army.commander < 0 || army.generals == null || army.generals.Count == 0 || army.commanderSlot < 0)
+            return baseSpeed;
+        // A restored army starts with slot zero. Resolve its saved ID once without electing anyone.
+        if (army.commanderSlot >= army.generals.Count || army.generals[army.commanderSlot] != army.commander)
+        {
+            army.commanderSlot = army.generals.IndexOf(army.commander);
+            if (army.commanderSlot < 0) return baseSpeed;
+        }
+        GeneralInfo commander = world.GetGeneralInfo(army.commander);
+        if (commander == null || commander.king != army.king || commander.prisonerIdx != -1 || commander.city != -1)
+            return baseSpeed;
         return baseSpeed * (100 + BonusPercent(commander.strength)) / 100f;
     }
 
     public static int TaxBonus(CityInfo city)
     {
-        GeneralInfo governor = Appointee(city.king, city.generals, city.prefect);
-        if (governor == null || Informations.Instance.GetCityInfo(governor.city) != city) return 0;
-        return BonusPercent(governor.intellect);
-    }
-
-    public static int ChooseCommander(ArmyInfo army)
-    {
-        if (army.generals == null || army.generals.Count == 0) return -1;
         Informations world = Informations.Instance;
-        KingInfo faction = world.GetKingInfo(army.king);
-        int ruler = faction == null ? -1 : faction.generalIdx;
-        int presentRuler = -1;
-        int best = -1;
-        int bestStrength = -1;
-        for (int i = 0; i < army.generals.Count; i++)
-        {
-            int officer = army.generals[i];
-            GeneralInfo general = world.GetGeneralInfo(officer);
-            if (general == null || general.king != army.king || general.prisonerIdx != -1) continue;
-            if (officer == army.commander) return officer;
-            if (officer == ruler) presentRuler = officer;
-            if (general.strength > bestStrength)
-            {
-                best = officer;
-                bestStrength = general.strength;
-            }
-        }
-        return presentRuler >= 0 ? presentRuler : best;
+        if (city == null || city.king < 0 || city.king >= world.kingNum) return 0;
+        if (city.prefect < 0 || city.generals == null || !city.generals.Contains(city.prefect)) return 0;
+        GeneralInfo governor = world.GetGeneralInfo(city.prefect);
+        if (governor == null || governor.king != city.king || governor.prisonerIdx != -1 || world.GetCityInfo(governor.city) != city)
+            return 0;
+        return BonusPercent(governor.intellect);
     }
 }
