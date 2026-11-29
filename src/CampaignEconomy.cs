@@ -74,15 +74,11 @@ public static class CampaignEconomy
 	{
 		Informations world = Informations.Instance;
 		int player = Controller.kingIndex;
-		if (player < 0 || player >= world.kingNum) return;
-		KingInfo king = world.GetKingInfo(player);
-		if (king == null || king.active == 0) return;
-		GeneralInfo ruler = world.GetGeneralInfo(king.generalIdx);
-		if (ruler == null || ruler.king != player || ruler.prisonerIdx != -1) return;
-		int seat = ruler.city;
+		int rulerId;
+		int seat = OfficerRoleRules.GetRulerSeatIndex(world, player, out rulerId);
+		if (seat < 0) return;
 		CityInfo capital = world.GetCityInfo(seat);
-		if (capital == null || capital.king != player || capital.money >= CityMoneyCap ||
-			capital.generals == null || !capital.generals.Contains(king.generalIdx)) return;
+		if (capital.money >= CityMoneyCap) return;
 
 		// Usually no full interior city has money left on the next recruiting
 		// tick. Avoid building a road graph for those ticks.
@@ -95,8 +91,8 @@ public static class CampaignEconomy
 		{
 			ArmyInfo army = world.armys[i];
 			if (army == null) continue;
-			if ((army.generals != null && army.generals.Contains(king.generalIdx)) ||
-				(army.prisons != null && army.prisons.Contains(king.generalIdx))) return;
+			if ((army.generals != null && army.generals.Contains(rulerId)) ||
+				(army.prisons != null && army.prisons.Contains(rulerId))) return;
 			if (army.king < 0 || army.king >= world.kingNum || army.king == player ||
 				army.generals == null || army.generals.Count == 0 || army.cityTo < 0 || army.cityTo >= closed.Length) continue;
 			// A live army's component has the current state. The ArmyInfo copy is

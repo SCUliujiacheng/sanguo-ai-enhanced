@@ -24,6 +24,7 @@ public static class RulerSuccession
             return;
         }
         kingdom.generalIdx = successor;
+        OfficerRoleRules.AssignRulerRole(world, faction);
         if (!object.ReferenceEquals(noticeWorld, world)) ResetNotices();
         noticeWorld = world;
         notices.Add(new KeyValuePair<int, int>(captured, successor));
