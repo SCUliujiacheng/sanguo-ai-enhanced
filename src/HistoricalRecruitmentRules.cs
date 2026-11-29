@@ -40,7 +40,8 @@ public static class HistoricalRecruitmentRules
                 KingInfo king = info.GetKingInfo(i);
                 // A faction can survive with its ruler's army after losing its last
                 // city. Only the game's elimination flag ends its historical claim.
-                if (king == null || king.active == 0 || !IncludesId(rulers, king.generalIdx)) continue;
+                if (king == null || king.active == 0 ||
+                    !IncludesId(rulers, ScenarioCatalog.GetOpeningRuler(Controller.MODSelect, i))) continue;
                 historicalFactionSurvives = true;
                 if (i == kingIdx) return true;
             }

@@ -12,6 +12,7 @@ public static class ScenarioCatalog
     public const int Count = 14;
     private static XmlDocument[] documents = new XmlDocument[Count];
     private static bool[][] availableGenerals = new bool[Count][];
+    private static int[][] openingRulers = new int[Count][];
 
     public static bool IsValidIndex(int index)
     {
@@ -74,6 +75,23 @@ public static class ScenarioCatalog
                     throw new InvalidOperationException("Invalid selectable faction count for scenario " + index);
                 return count;
         }
+    }
+
+    // Cities and armies keep their faction slot when its leader is captured.
+    // The original scenario gives that slot a stable identity across save files.
+    public static int GetOpeningRuler(int scenario, int kingIndex)
+    {
+        if (!IsValidIndex(scenario) || kingIndex < 0) return -1;
+        if (openingRulers[scenario] == null)
+        {
+            XmlNodeList kings = LoadDocument(scenario).DocumentElement.SelectNodes("King/Item");
+            int[] rulers = new int[kings.Count];
+            for (int i = 0; i < rulers.Length; i++)
+                rulers[i] = int.Parse(((XmlElement)kings[i]).GetAttribute("GeneralIdx"));
+            openingRulers[scenario] = rulers;
+        }
+        int[] roster = openingRulers[scenario];
+        return kingIndex < roster.Length ? roster[kingIndex] : -1;
     }
 
     public static string GetExpandedKingName(int index, int kingIndex)

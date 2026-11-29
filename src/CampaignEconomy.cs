@@ -16,7 +16,7 @@ public static class CampaignEconomy
 			return current;
 		}
 		long hundredths = (long)Math.Max(0, baseGain) * percent;
-		if (percent != 100) hundredths += remainder;
+		hundredths += remainder;
 		long next = current + hundredths / 100;
 		if (next >= maximum)
 		{
@@ -39,8 +39,8 @@ public static class CampaignEconomy
 	public static void CollectAnnualIncome(CityInfo city)
 	{
 		int baseIncome = (int)(2250f + (float)city.population / 133.34f);
-		city.money = ApplyGain(city.money, CityMoneyCap, baseIncome, CampaignDifficulty.PercentFor(city.king),
-			ref city.incomeRemainder);
+		int percent = CampaignDifficulty.PercentFor(city.king) * (100 + OfficerRoleRules.TaxBonus(city)) / 100;
+		city.money = ApplyGain(city.money, CityMoneyCap, baseIncome, percent, ref city.incomeRemainder);
 	}
 
 	public static int ReadRemainder(XmlElement node, string name)

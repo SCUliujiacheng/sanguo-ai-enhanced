@@ -36,3 +36,5 @@ v1.4.0 新增辅助规则：
 完整进攻调度仍位于游戏控制器中；此处是可审阅的辅助规则，不是可单独编译的完整游戏源码。
 
 v1.6.0 的[难度规则](CampaignDifficulty.cs)和[恢复、收入与运金](CampaignEconomy.cs)供查阅。
+
+v1.7.0 的[继位判定](RulerSuccession.cs)、[任职加成](OfficerRoleRules.cs)和[候选列表](OfficerRoleLabel.cs)可与上面的旗帜、搜将规则对照阅读。
