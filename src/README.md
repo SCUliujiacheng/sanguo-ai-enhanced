@@ -41,4 +41,4 @@ v1.7.2 优先任命驻城君主为太守、随军君主为主将。其他城池�
 
 v1.8.0 加入[关隘与道路](GateMapRules.cs)、[驻军上限](GateCapacityRules.cs)、[失守撤退](GateRetreatRules.cs)和[关外军队行动](GateCampaignRules.cs)。
 
-v1.9.0 的 [SearchRewardRules](SearchRewardRules.cs) 处理发现记录、金钱及按需兵符。[TreasureMigration](TreasureMigration.cs) 整理旧档重宝并结算补偿，[CompensationEquipment](CompensationEquipment.cs) 定义十件新增装备的名称和效果。
+v1.9.0 的 [SearchRewardRules](SearchRewardRules.cs) 处理发现记录、金钱及按需兵符。[TreasureMigration](TreasureMigration.cs) 整理旧档重宝并一对一替换重复品，[CompensationEquipment](CompensationEquipment.cs) 管理预设与专名代偿装备的名称和效果，[LegacyFormationBooks](LegacyFormationBooks.cs) 处理阵法藏本的命名、存档和学习。

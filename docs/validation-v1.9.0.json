@@ -1,20 +1,22 @@
 {
   "version": "1.9.0",
   "version_code": 14,
-  "apk_sha256": "dc4bde5f396fdd297f1cd0768fd411e5aea18682027866b8c4fa5e551eb1d236",
+  "apk_sha256": "99218ea92ca5e2f927b4d9dded1965825e37a7dff3060d0e2f04d60d6fd49c0e",
   "baseline_apk_sha256": "bf580f0ce14825e4d666ee733d527cb1d68a33ff8cc0307f00de029d049c3747",
-  "gameplay_assembly_sha256": "f9c652b4d1bff90cc69f6547d65a6b2c8f835a45d59edad089b0ad95400a3285",
+  "gameplay_assembly_sha256": "e8df94bb22600d7e10bae47f83861296d1d14d095129dcee819590c9a8cb81b2",
   "signer_sha256": "9e39ce1ac568d89b90c09cc54915bacd6d0100b943a6d69bc2d9bbd60e76271c",
-  "checks_passed": 376,
+  "checks_passed": 384,
   "checks_failed": 0,
   "checks": {
     "scenario-runtime": [
       "Candidate menu geometry and live button binding",
       "All fourteen fresh openings contain at most one of every held treasure or formation book",
       "Real v1.8.1 writer: duplicates across wearers and stores honor actual named bearers and keep exactly one stat bonus",
-      "Legacy warehouses reserve every original before assigning compensation-only items, then pay exactly 200 per exhausted copy",
+      "All 31 original equipment profiles retain their exact category and bonus when duplicated in multiple stores",
+      "A full v1.8.1 world turns 48 surplus medical books into 48 uniquely named pieces of exactly the same strength in their own warehouses",
       "A consumed formation book remains discovered across save/load, with independent discovery in a different new campaign",
-      "An exhausted legacy save preserves wounded and defeated HP, clamps MP and pays a previously unowned officer only once",
+      "Forty-eight duplicate manuals keep the original formation and distinct identities; a real AI officer can learn from a variant",
+      "Wounded, defeated and unowned generals keep their exact equipment effect, current HP and current MP even after all originals are allocated",
       "Actual embedded font covers every catalog title and page control",
       "Original scenario IDs retain independently checked opening years",
       "Fictional periods are explicitly labelled before selection",
@@ -155,6 +157,7 @@
       "Moving the ruler changes the actual recipient on the next tick",
       "Near-full and full capital conserve every coin even with multiple large donors and repeated ticks",
       "Annual income remits once after all city taxes, leaving excess in donor at capital cap",
+      "Rear cities retain their taxes at a full treasury and remit only the space reopened by capital spending",
       "Commander movement and governor income thresholds use their own current stat for owner 0",
       "Exact-stat ties retain an eligible incumbent, otherwise lowest ID wins regardless of roster order for owner 0",
       "Commander movement and governor income thresholds use their own current stat for owner 1",
@@ -386,9 +389,14 @@
       "41-item catalog gives all ten original compensation names, equipment types and bonuses",
       "31-item world initializes and later rebuilds its equipment table when expanded",
       "Each new item enters auto allocation; the editor enumerates the complete catalog",
-      "Only old and new mounts resolve to a horse model and improve escape on both battle paths"
+      "Only old and new mounts resolve to a horse model and improve escape on both battle paths",
+      "410 unique names and all 41 profiles survive XML reload; cloned copies flatten and new games reset",
+      "Actual equip and auto-allocation paths use the same bonuses for all 41 copied profiles"
     ],
     "search-rewards": [
+      "Legacy formation book identities and titles are retained across consumption and independent saves",
+      "Real manual item confirmation and computer internal affairs both teach only the named book's formation",
+      "Real automatic allocation assigns legacy books to missing learners and returns each unused physical title to its source city",
       "IAController actual search produces seals at exactly 8 percent with unmet demand",
       "IAController actual search stops duplicate seals once learned or stocked",
       "IAController excludes all factions' carried and stored treasures, even after consumption",
@@ -413,7 +421,7 @@
   },
   "packaged_scene": {
     "sceneSHA256": "8c77df35bf251488f2e7ae3c665c6f0ad11ce99c07936337f65143282f413f0e",
-    "gameAssemblySHA256": "f9c652b4d1bff90cc69f6547d65a6b2c8f835a45d59edad089b0ad95400a3285",
+    "gameAssemblySHA256": "e8df94bb22600d7e10bae47f83861296d1d14d095129dcee819590c9a8cb81b2",
     "verifiedPackagedAssembly": true,
     "roadNodes": 404,
     "excludedEdges": 58,
@@ -551,7 +559,7 @@
     "passed": true,
     "apk": "sanguo-ai-enhanced-v1.9.0.apk",
     "packaged": true,
-    "assembly_sha256": "f9c652b4d1bff90cc69f6547d65a6b2c8f835a45d59edad089b0ad95400a3285",
+    "assembly_sha256": "e8df94bb22600d7e10bae47f83861296d1d14d095129dcee819590c9a8cb81b2",
     "credit": "MOD创意 丧x",
     "scene": "Assets/Scenes/GameVictory.unity",
     "fontPixelsVerified": true,
@@ -585,12 +593,12 @@
     "unchanged_payload_entries": 2519
   },
   "android_device_tested": false,
-  "test_scope": "在打包程序集上测试搜索、真实旧版本的存读档、出兵、接管、战斗及其他战役规则。另核对 APK 中的片尾滚动坐标、署名字形、十件代偿装备的名称和坐骑资源。Unity 设备输入和画面调用使用替身，未进行安卓真机操作。",
+  "test_scope": "在打包程序集上测试君主城满库停贡、搜索、真实旧版本存档的一对一宝物代偿、出兵、接管与战斗。另核对 APK 的片尾滚动、署名、代偿装备及阵书名称字形和坐骑资源。Unity 设备输入和画面调用使用替身，未进行安卓真机操作。",
   "compensation_equipment_assets": {
     "passed": true,
     "apk": "sanguo-ai-enhanced-v1.9.0.apk",
-    "assembly_sha256": "f9c652b4d1bff90cc69f6547d65a6b2c8f835a45d59edad089b0ad95400a3285",
-    "verifiedLabels": [
+    "assembly_sha256": "e8df94bb22600d7e10bae47f83861296d1d14d095129dcee819590c9a8cb81b2",
+    "verifiedFixedLabels": [
       "守令简",
       "兵法简书",
       "道家书",
@@ -602,6 +610,85 @@
       "凉州战马",
       "辽西白马"
     ],
+    "originalNameCollisionChecks": 31,
+    "preexistingBaseFontGaps": [
+      "短"
+    ],
+    "replicaBases": [
+      "守城要术",
+      "行阵图记",
+      "军令简",
+      "平乱策",
+      "守关图",
+      "兵阵书",
+      "武备录",
+      "行军记",
+      "三星图",
+      "太一书",
+      "四时图",
+      "星占简",
+      "周天书",
+      "日行记",
+      "日月图",
+      "天文录",
+      "太平方",
+      "行军简",
+      "金创方",
+      "军中方",
+      "护心甲",
+      "铁胄",
+      "玄铁甲",
+      "武卫甲",
+      "雁羽刀",
+      "青云剑",
+      "双刃矛",
+      "玄铁戟",
+      "金环刀",
+      "白虹剑",
+      "飞星锤",
+      "铁牙枪",
+      "雁行",
+      "青云",
+      "玄兔",
+      "飞沙",
+      "流火",
+      "赤电",
+      "白鹭",
+      "凌波"
+    ],
+    "regionInscriptions": [
+      "",
+      "汝南",
+      "上庸",
+      "辽西",
+      "北地",
+      "武威",
+      "武都",
+      "汉阳"
+    ],
+    "uniqueReplicaBaseNames": 320,
+    "uniqueFormationEditions": 56,
+    "formationPrefixes": [
+      "方形",
+      "圆形",
+      "锥形",
+      "雁形",
+      "玄襄",
+      "鱼丽",
+      "鉤形"
+    ],
+    "formationTitles": [
+      "布阵图",
+      "操兵录",
+      "行军策",
+      "列阵记",
+      "战法集",
+      "进退法",
+      "校兵录",
+      "兵势"
+    ],
+    "serialDigits": "0123456789",
+    "paintedChineseGlyphs": 106,
     "verifiedHorsePrefabs": [
       "generals/horsered/horse001",
       "generals/horsered/horse002",
@@ -613,7 +700,6 @@
       "generals/horsegreen/horse003",
       "generals/horsegreen/horse004",
       "generals/horsegreen/horse005"
-    ],
-    "paintedChineseGlyphs": 27
+    ]
   }
 }

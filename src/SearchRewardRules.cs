@@ -19,6 +19,7 @@ public static class SearchRewardRules
 
     public static void Restore(XmlElement mod)
     {
+        LegacyFormationBooks.Restore(mod);
         foundEquipment = ReadMask(mod, "FoundEquipment");
         foundFormationBooks = ReadMask(mod, "FoundFormationBooks");
         foundCompensation = ReadMask(mod, "FoundCompensation");
@@ -28,6 +29,7 @@ public static class SearchRewardRules
     public static void Save(XmlElement mod)
     {
         MarkWorldHoldings();
+        LegacyFormationBooks.Save(mod);
         mod.SetAttribute("FoundEquipment", foundEquipment.ToString());
         mod.SetAttribute("FoundFormationBooks", foundFormationBooks.ToString());
         mod.SetAttribute("FoundCompensation", foundCompensation.ToString());
@@ -36,7 +38,7 @@ public static class SearchRewardRules
     public static void RestoreSave(XmlElement mod)
     {
         Restore(mod);
-        TreasureMigration.Reconcile(Informations.Instance, ref foundEquipment, ref foundFormationBooks, ref foundCompensation);
+        TreasureMigration.Reconcile(Informations.Instance, ref foundCompensation);
     }
 
     private static int ReadMask(XmlElement mod, string attribute)
@@ -66,13 +68,14 @@ public static class SearchRewardRules
         int type = item >> 16, id = item & 0xffff;
         if (type == 1) MarkEquipment(id);
         if (type == 3) foundFormationBooks |= id;
+        if (type == 4) LegacyFormationBooks.Observe(item);
     }
 
     private static void MarkEquipment(int id)
     {
         if (id < 0 || id >= Informations.Instance.equipmentNum) return;
         if (id < SearchableEquipmentCount) foundEquipment |= 1 << id;
-        else foundCompensation |= 1 << (id - SearchableEquipmentCount);
+        else if (id < CompensationEquipment.ReplicaStart) foundCompensation |= 1 << (id - SearchableEquipmentCount);
     }
 
     public static int GetSearchOutcome(int roll)
