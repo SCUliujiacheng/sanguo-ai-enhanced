@@ -7,25 +7,29 @@ public static class CampaignEconomy
 	public const int CityMoneyCap = 999999;
 	public const int InteriorGoldReserve = 5000;
 
-	// Keep hundredths with the individual resource. A +1 base gain is worth
-	// four whole points over five easy ticks, or six over five hard ticks.
-	private static int ApplyGain(int current, int maximum, int baseGain, int percent, ref int remainder)
+	// Carry each resource's fractional gain independently. Taxes combine two
+	// percentages, so they use a finer unit than health and mana.
+	private static int ApplyScaledGain(int current, int maximum, long gain, int unitsPerPoint, ref int remainder)
 	{
 		if (current >= maximum)
 		{
 			remainder = 0;
 			return current;
 		}
-		long hundredths = (long)Math.Max(0, baseGain) * percent;
-		hundredths += remainder;
-		long next = current + hundredths / 100;
+		long units = gain + remainder;
+		long next = current + units / unitsPerPoint;
 		if (next >= maximum)
 		{
 			remainder = 0;
 			return maximum;
 		}
-		remainder = (int)(hundredths % 100);
+		remainder = (int)(units % unitsPerPoint);
 		return (int)Math.Max(0L, next);
+	}
+
+	private static int ApplyGain(int current, int maximum, int baseGain, int percent, ref int remainder)
+	{
+		return ApplyScaledGain(current, maximum, (long)Math.Max(0, baseGain) * percent, 100, ref remainder);
 	}
 
 	public static void RecoverGeneral(GeneralInfo general)
@@ -40,8 +44,8 @@ public static class CampaignEconomy
 	public static void CollectAnnualIncome(CityInfo city)
 	{
 		int baseIncome = (int)(2250f + (float)city.population / 133.34f);
-		int percent = CampaignDifficulty.PercentFor(city.king) * (100 + OfficerRoleRules.TaxBonus(city)) / 100;
-		city.money = ApplyGain(city.money, CityMoneyCap, baseIncome, percent, ref city.incomeRemainder);
+		long income = (long)Math.Max(0, baseIncome) * CampaignDifficulty.PercentFor(city.king) * (100 + OfficerRoleRules.TaxBonus(city));
+		city.money = ApplyScaledGain(city.money, CityMoneyCap, income, 10000, ref city.incomeRemainder);
 	}
 
 	public static int ReadRemainder(XmlElement node, string name)

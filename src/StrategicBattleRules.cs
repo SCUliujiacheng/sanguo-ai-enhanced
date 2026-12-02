@@ -1,7 +1,34 @@
+using System.Collections.Generic;
+
 // CPU-versus-CPU duels use the same troop counters, skill choice, charge time,
 // mana consumption and casualty simulation as the player's automatic battles.
 public static class StrategicBattleRules
 {
+	// Battle order is temporary: a ruler remains commander or governor in the saved roster.
+	public static List<int> GetAiDuelOrder(int faction, List<int> generals)
+	{
+		if (generals.Count < 2) return generals;
+		int ruler = OfficerRoleRules.GetAiRuler(faction);
+		int index = generals.IndexOf(ruler);
+		if (index < 0 || index == generals.Count - 1) return generals;
+		List<int> order = new List<int>(generals);
+		order.RemoveAt(index);
+		order.Add(ruler);
+		return order;
+	}
+
+	// A random or next-in-line choice can land on the ruler in the player-facing battle menu.
+	public static int GuardDuelChoice(int faction, List<int> generals, bool[] failed, int choice)
+	{
+		if (choice < 0 || generals.Count < 2 || generals[choice] != OfficerRoleRules.GetBattleRuler(faction)) return choice;
+		for (int offset = 1; offset < generals.Count; offset++)
+		{
+			int next = (choice + offset) % generals.Count;
+			if (!failed[next] && Informations.Instance.GetGeneralInfo(generals[next]).healthCur > 0) return next;
+		}
+		return choice;
+	}
+
 	public static AutoBattleUnit BuildUnit(GeneralInfo general, int defense)
 	{
 		AutoBattleUnit unit = new AutoBattleUnit();

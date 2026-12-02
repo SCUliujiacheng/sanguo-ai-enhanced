@@ -12,3 +12,4 @@ d3fb54f1a4945e9826671c1dc0fa56c7fbdfd0e3e832d0ada4622e6e74534f56  sanguo-ai-enha
 bf580f0ce14825e4d666ee733d527cb1d68a33ff8cc0307f00de029d049c3747  sanguo-ai-enhanced-v1.8.1.apk
 99218ea92ca5e2f927b4d9dded1965825e37a7dff3060d0e2f04d60d6fd49c0e  sanguo-ai-enhanced-v1.9.0.apk
 5624b5aae13d550e5f587cf1b7664d224c95d0eba2aa936864bddbae9bb78341  sanguo-ai-enhanced-v1.9.1.apk
+e90ee4f017cbcd5dbb5131f552141ceb0d74efa1fc1afd2e58fcab878913f16d  sanguo-ai-enhanced-v1.10.0.apk

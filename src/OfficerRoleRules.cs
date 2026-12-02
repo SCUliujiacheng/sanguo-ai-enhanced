@@ -57,6 +57,16 @@ public static class OfficerRoleRules
         return ruler != null && ruler.king == faction && ruler.prisonerIdx == -1 ? kingdom.generalIdx : -1;
     }
 
+    public static int GetAiRuler(int faction)
+    {
+        return faction == Controller.kingIndex ? -1 : GetBattleRuler(faction);
+    }
+
+    public static int GetBattleRuler(int faction)
+    {
+        return GetFreeRuler(Informations.Instance, faction);
+    }
+
     public static int GetRulerSeatIndex(Informations world, int faction, out int rulerId)
     {
         rulerId = GetFreeRuler(world, faction);

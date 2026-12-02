@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SCUliujiacheng/sanguo-ai-enhanced/releases/download/v1.9.1/sanguo-ai-enhanced-v1.9.1.apk"><img src="docs/media/download-apk.svg" width="244" height="54" alt="下载 Android APK v1.9.1 测试版"></a>
+  <a href="https://github.com/SCUliujiacheng/sanguo-ai-enhanced/releases/download/v1.10.0/sanguo-ai-enhanced-v1.10.0.apk"><img src="docs/media/download-apk.svg" width="244" height="54" alt="下载 Android APK v1.10.0 测试版"></a>
 </p>
 
 <p align="center">
@@ -18,7 +18,11 @@
   <a href="https://github.com/SCUliujiacheng/sanguo-ai-enhanced/issues">反馈建议</a>
 </p>
 
-<p align="center"><sub>Android APK · 当前测试版 1.9.1 · 非官方同人加强版</sub></p>
+<p align="center"><sub>Android APK · 当前测试版 1.10.0 · 非官方同人加强版</sub></p>
+
+## v1.10.0 · 自定难度与君主继位
+
+选好时期后，可以拖动滑条调整电脑的恢复与税收，范围从 **−100% 到 +300%**。新开局默认停在 **0%（正常）**，直接确认即可。电脑会让君主留守，由其他武将出征。君主在战斗结算后被俘，势力若还拥有 **6 座及以上普通城池**，就由自由属将继位。[难度、出战与继位规则](docs/RELEASE-v1.10.0.md)
 
 ## v1.9.1 · 后方城市自留 5,000 金
 
@@ -111,9 +115,9 @@
 
 ## 三步开始
 
-1. 点击上方金色按钮下载 **sanguo-ai-enhanced-v1.9.1.apk**。
-2. 备份重要存档后覆盖安装。1.9.1 沿用本项目 1.2.0–1.9.0 的修改版签名。[安装说明](docs/INSTALL.md)
-3. **选择剧本与势力**：依次选择时期、难度、君主。内政用“总内政”，配装用“自动分配”，迎战时可选择自动结算。
+1. 点击上方金色按钮下载 **sanguo-ai-enhanced-v1.10.0.apk**。
+2. 备份重要存档后覆盖安装。v1.10.0 沿用本项目 v1.9.1 的修改版签名。[安装说明](docs/INSTALL.md)
+3. 选好时期，在难度页确认百分比，再选择君主。内政用“总内政”，配装用“自动分配”，迎战时可选择自动结算。
 
 ## 一起把这个版本做得更好
 
@@ -124,12 +128,12 @@
 | 功能怎么用、自动化处理到哪一步 | [功能与操作](docs/FEATURES.md) |
 | 想调整开局与人才规则 | [剧本配置](scenarios/README.md) · [生成工具](scripts/README.md) |
 | 这个版本改了什么 | [更新记录](CHANGELOG.md) |
-| 测过哪些内容 | [1.9.1 玩法与验证](docs/RELEASE-v1.9.1.md) |
+| 测过哪些内容 | [1.10.0 玩法与验证](docs/RELEASE-v1.10.0.md) |
 
 <details>
 <summary>验证范围与项目说明</summary>
 
-本版的测试范围、结果和安卓设备验证情况见[验证记录](docs/validation-v1.9.1.json)。
+本版的测试范围、结果和安卓设备验证情况见[验证记录](docs/validation-v1.10.0.json)。
 
 [1.4.1 的 248 项行为回归与 414 万次统计](docs/VALIDATION-v1.4.1.md)保留为历史验证记录，未计为本轮新测试。
 

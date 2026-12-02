@@ -17,7 +17,8 @@ public static class RulerSuccession
         GeneralInfo ruler = world.GetGeneralInfo(captured);
         if (ruler == null || ruler.king != faction || ruler.prisonerIdx < 0 || ruler.prisonerIdx == faction) return;
 
-        int successor = roll >= 0 && roll < 65 ? FindSuccessor(world, faction, captured) : -1;
+        bool elect = (roll >= 0 && roll < 65) || HasSixOrdinaryCities(world, faction);
+        int successor = elect ? FindSuccessor(world, faction, captured) : -1;
         if (successor < 0)
         {
             Disband(world, faction, flags);
@@ -28,6 +29,21 @@ public static class RulerSuccession
         if (!object.ReferenceEquals(noticeWorld, world)) ResetNotices();
         noticeWorld = world;
         notices.Add(new KeyValuePair<int, int>(captured, successor));
+    }
+
+    private static bool HasSixOrdinaryCities(Informations world, int faction)
+    {
+        int cities = 0;
+        for (int i = 0; i < world.cityNum; i++)
+        {
+            CityInfo city = world.GetCityInfo(i);
+            if (city != null && city.king == faction && !GateMapRules.IsGate(i))
+            {
+                cities++;
+                if (cities == 6) return true;
+            }
+        }
+        return false;
     }
 
     private static int FindSuccessor(Informations world, int faction, int captured)
