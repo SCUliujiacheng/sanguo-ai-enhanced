@@ -38,3 +38,5 @@ v1.4.0 新增辅助规则：
 v1.6.0 的[难度规则](CampaignDifficulty.cs)和[恢复、收入与运金](CampaignEconomy.cs)供查阅。
 
 v1.7.2 优先任命驻城君主为太守、随军君主为主将。其他城池和部队在调将时分别按智力和武力选任。年税和正常行军速度的加成均取实际任职武将的属性。[任命与加成](OfficerRoleRules.cs) · [君主继位](RulerSuccession.cs) · [v1.7.0 手动任命列表](https://github.com/SCUliujiacheng/sanguo-ai-enhanced/blob/v1.7.0/src/OfficerRoleLabel.cs)
+
+v1.8.0 加入[关隘与道路](GateMapRules.cs)、[驻军上限](GateCapacityRules.cs)、[失守撤退](GateRetreatRules.cs)和[关外军队行动](GateCampaignRules.cs)。

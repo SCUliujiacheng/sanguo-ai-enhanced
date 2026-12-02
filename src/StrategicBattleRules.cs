@@ -20,6 +20,7 @@ public static class StrategicBattleRules
 		unit.formation = general.formationCur;
 		unit.position = 0;
 		unit.defense = defense;
+		unit.gateGarrison = GateMapRules.IsGate(general.city);
 		unit.skills = new AutoBattleSkill[general.magic == null ? 0 : general.magic.Length];
 		for (int i = 0; i < unit.skills.Length; i++)
 		{

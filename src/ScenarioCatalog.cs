@@ -108,6 +108,7 @@ public static class ScenarioCatalog
         if (!IsValidIndex(index)) throw new InvalidOperationException("Unknown scenario index " + index);
         int[] counts = new int[Count];
         for (int i = 0; i < Count; i++) counts[i] = GetKingCount(i);
+        information.cityNum = GateMapRules.CityCount;
         information.modKingNum = counts;
         information.kingNum = counts[index];
     }

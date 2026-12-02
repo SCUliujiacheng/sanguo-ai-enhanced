@@ -1,6 +1,8 @@
 # 功能图解
 
-[返回首页](../README.md) · [下载游戏](https://github.com/SCUliujiacheng/sanguo-ai-enhanced/releases/tag/v1.7.2) · [安装与存档](INSTALL.md)
+[返回首页](../README.md) · [下载游戏](https://github.com/SCUliujiacheng/sanguo-ai-enhanced/releases/tag/v1.8.0) · [安装与存档](INSTALL.md)
+
+十四个剧本都增加了三处可以争夺的关隘。关隘城防 900，最多容纳 20 名守将，守将受到的体力伤害降低 25%。关隘的兵和钱需要从后方带来。[关隘位置与退守规则](RELEASE-v1.8.0.md)
 
 君主驻城任太守，随军任主将。君主不在场时，城市按驻将智力选太守，部队按随队武将的武力选主将。例如武力 80 的君主与武力 95 的猛将一同出征，君主带队，全队正常行军速度加成是 10%。年税加成同样按实际太守的智力计算。[君主驻城与带队规则](RELEASE-v1.7.2.md) · [君主继位](RELEASE-v1.7.0.md) · [三档难度与后方运金](RELEASE-v1.6.0.md)
 
