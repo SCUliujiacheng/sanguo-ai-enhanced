@@ -42,18 +42,14 @@ public static class GateRetreatRules
         }
 
         // With the roads cut or every garrison full, leave the survivors on the map.
-        int end = GateMapRules.GetRoadEnd(gate, 0);
-        if (end == attackingFrom) end = GateMapRules.GetRoadEnd(gate, 1);
-        Vector3 campPoint = GateMapRules.GetRetreatPoint(gate, end);
-        Vector3 outward = campPoint - GateMapRules.GetGatePosition(gate);
-        Vector3 across = new Vector3(-outward.y, outward.x, 0f).normalized;
+        // Both cities beyond a fork attack through exit 1, so the opposite
+        // exit for either is exit 0.
+        int retreatSide = attackingFrom == GateMapRules.GetRoadEnd(gate, 0) ? 1 : 0;
+        int end = GateMapRules.GetRoadEnd(gate, retreatSide);
         while (source.generals.Count > 0)
         {
-            int group = camps.Count;
-            float spacing = ((group + 1) / 2) * (group % 2 == 0 ? -12f : 12f);
             var army = new ArmyInfo { king = defender, cityFrom = gate, cityTo = -1,
-                state = (int)ArmyController.ArmyState.Garrison, pos = campPoint + across * spacing };
-            army.pos.z = (army.pos.y - 400f) / 800f;
+                state = (int)ArmyController.ArmyState.Garrison, pos = GetCampPosition(gate, end, camps.Count) };
             int count = Mathf.Min(5, source.generals.Count);
             for (int i = 0; i < count; i++)
                 MoveDefender(world, source.generals, army.generals, -1);
@@ -62,6 +58,20 @@ public static class GateRetreatRules
             world.armys.Add(army);
         }
         return camps;
+    }
+
+    // Three columns keep all twenty officers close to the road they withdrew along.
+    public static Vector3 GetCampPosition(int gate, int endCity, int group)
+    {
+        Vector3 point = GateMapRules.GetRetreatPoint(gate, endCity);
+        Vector3 outward = (point - GateMapRules.GetGatePosition(gate)).normalized;
+        Vector3 across = new Vector3(-outward.y, outward.x, 0f);
+        int column = group % 3;
+        if (column == 1) point += across * 12f;
+        if (column == 2) point -= across * 12f;
+        point += outward * (12f * (group / 3));
+        point.z = (point.y - 400f) / 800f;
+        return point;
     }
 
     // The original losing-army code swaps its two cities to order a retreat.

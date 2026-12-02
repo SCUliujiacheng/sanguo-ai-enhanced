@@ -35,6 +35,12 @@ public static class GateCampaignRules
         var seen = new bool[world.cityNum];
         pending.Add(exit);
         seen[exit] = seen[gate] = true;
+        int branch = GateMapRules.GetAdditionalRoadEnd(gate);
+        if (exit == second && branch >= 0)
+        {
+            pending.Add(branch);
+            seen[branch] = true;
+        }
         int enemy = -1, best = int.MaxValue;
         for (int cursor = 0; cursor < pending.Count; cursor++)
         {
