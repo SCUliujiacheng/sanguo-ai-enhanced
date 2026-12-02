@@ -4,7 +4,8 @@ using System.Xml;
 
 public static class CampaignEconomy
 {
-	private const int CityMoneyCap = 999999;
+	public const int CityMoneyCap = 999999;
+	public const int InteriorGoldReserve = 5000;
 
 	// Keep hundredths with the individual resource. A +1 base gain is worth
 	// four whole points over five easy ticks, or six over five hard ticks.
@@ -57,7 +58,7 @@ public static class CampaignEconomy
 	private static bool CanRemit(Informations world, int index, int player)
 	{
 		CityInfo city = world.GetCityInfo(index);
-		if (city.king != player || city.money <= 0 || city.reservistMax <= 0 || city.reservist < city.reservistMax)
+		if (city.king != player || city.money <= InteriorGoldReserve || city.reservistMax <= 0 || city.reservist < city.reservistMax)
 			return false;
 		List<int> neighbors = MyPathfinding.GetCityNearbyIdx(index);
 		if (neighbors == null) return false;
@@ -80,8 +81,7 @@ public static class CampaignEconomy
 		CityInfo capital = world.GetCityInfo(seat);
 		if (capital.money >= CityMoneyCap) return;
 
-		// Usually no full interior city has money left on the next recruiting
-		// tick. Avoid building a road graph for those ticks.
+		// Skip the road search if no full interior city has a surplus.
 		int candidate = 0;
 		while (candidate < world.cityNum && (candidate == seat || !CanRemit(world, candidate, player))) candidate++;
 		if (candidate == world.cityNum) return;
@@ -113,7 +113,7 @@ public static class CampaignEconomy
 			if (index != seat && CanRemit(world, index, player))
 			{
 				CityInfo donor = world.GetCityInfo(index);
-				int amount = (int)Math.Min((long)donor.money, (long)CityMoneyCap - capital.money);
+				int amount = (int)Math.Min((long)donor.money - InteriorGoldReserve, (long)CityMoneyCap - capital.money);
 				donor.money -= amount;
 				capital.money += amount;
 			}
