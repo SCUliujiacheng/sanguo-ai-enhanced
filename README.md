@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SCUliujiacheng/sanguo-ai-enhanced/releases/download/v1.8.1/sanguo-ai-enhanced-v1.8.1.apk"><img src="docs/media/download-apk.svg" width="244" height="54" alt="下载 Android APK v1.8.1 测试版"></a>
+  <a href="https://github.com/SCUliujiacheng/sanguo-ai-enhanced/releases/download/v1.9.0/sanguo-ai-enhanced-v1.9.0.apk"><img src="docs/media/download-apk.svg" width="244" height="54" alt="下载 Android APK v1.9.0 测试版"></a>
 </p>
 
 <p align="center">
@@ -18,7 +18,11 @@
   <a href="https://github.com/SCUliujiacheng/sanguo-ai-enhanced/issues">反馈建议</a>
 </p>
 
-<p align="center"><sub>Android APK · 当前测试版 1.8.1 · 非官方同人加强版</sub></p>
+<p align="center"><sub>Android APK · 当前测试版 1.9.0 · 非官方同人加强版</sub></p>
+
+## v1.9.0 · 天下宝物与边境争夺
+
+搜索可直接找到金钱。每件宝物在同一局只出现一次，旧档中多余的装备会按作用调换，另加入守令简、汉军铁甲等十件代偿装备。电脑会派将接管刚撤空的边城，也更倾向于进攻城池较多的邻国。[搜索与代偿规则、AI 改动、胜利鸣谢](docs/RELEASE-v1.9.0.md)
 
 ## v1.8.1 · 六处关隘，八条行军路线
 
@@ -103,8 +107,8 @@
 
 ## 三步开始
 
-1. 点击上方金色按钮下载 **sanguo-ai-enhanced-v1.8.1.apk**。
-2. 备份重要存档后覆盖安装。1.8.1 沿用本项目 1.2.0–1.8.0 的修改版签名。[安装说明](docs/INSTALL.md)
+1. 点击上方金色按钮下载 **sanguo-ai-enhanced-v1.9.0.apk**。
+2. 备份重要存档后覆盖安装。1.9.0 沿用本项目 1.2.0–1.8.1 的修改版签名。[安装说明](docs/INSTALL.md)
 3. **选择剧本与势力**：依次选择时期、难度、君主。内政用“总内政”，配装用“自动分配”，迎战时可选择自动结算。
 
 ## 一起把这个版本做得更好
@@ -116,12 +120,12 @@
 | 功能怎么用、自动化处理到哪一步 | [功能与操作](docs/FEATURES.md) |
 | 想调整开局与人才规则 | [剧本配置](scenarios/README.md) · [生成工具](scripts/README.md) |
 | 这个版本改了什么 | [更新记录](CHANGELOG.md) |
-| 测过哪些内容 | [1.8.1 玩法与验证](docs/RELEASE-v1.8.1.md) |
+| 测过哪些内容 | [1.9.0 玩法与验证](docs/RELEASE-v1.9.0.md) |
 
 <details>
 <summary>验证范围与项目说明</summary>
 
-本版的测试范围、结果和安卓设备验证情况见[验证记录](docs/validation-v1.8.1.json)。
+本版的测试范围、结果和安卓设备验证情况见[验证记录](docs/validation-v1.9.0.json)。
 
 [1.4.1 的 248 项行为回归与 414 万次统计](docs/VALIDATION-v1.4.1.md)保留为历史验证记录，未计为本轮新测试。
 

@@ -1,6 +1,8 @@
 # 功能图解
 
-[返回首页](../README.md) · [下载游戏](https://github.com/SCUliujiacheng/sanguo-ai-enhanced/releases/tag/v1.8.1) · [安装与存档](INSTALL.md)
+[返回首页](../README.md) · [下载游戏](https://github.com/SCUliujiacheng/sanguo-ai-enhanced/releases/tag/v1.9.0) · [安装与存档](INSTALL.md)
+
+搜索可直接获得 100–300 金。可搜索装备和阵法书全局唯一，宝物搜尽后仍可按剧本规则招将。旧档会整理重复宝物并补偿原持有人。[搜索与十件代偿装备](RELEASE-v1.9.0.md)
 
 十四个剧本均有六处关隘。壶关把守晋阳通往邺、洛阳的共用路段，采石矶把守建业通往庐江、寿春的共用路段，巴丘把守江夏与长沙之间的道路。每关初始城防 900，可驻 20 将，守将受到的体力伤害降低 25%。关内所需的兵和钱由后方运入。[六关位置与退守规则](RELEASE-v1.8.1.md)
 
