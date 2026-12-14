@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Xml.Linq;
 using UnityEditor;
 using UnityEditor.Android;
 using UnityEditor.Build;
@@ -57,9 +58,11 @@ public static class SanguoAndroidBuild
         var legacyIconSizes = PlayerSettings.GetIconSizesForTargetGroup(group, IconKind.Application);
         if (legacyIconSizes.Length > 0)
             PlayerSettings.SetIconsForTargetGroup(group, legacyIconSizes.Select(_ => icon).ToArray(), IconKind.Application);
-        PlayerSettings.bundleVersion = "1.10.2";
-        PlayerSettings.Android.bundleVersionCode = 18;
+        PlayerSettings.bundleVersion = "1.10.3";
+        PlayerSettings.Android.bundleVersionCode = 19;
         PlayerSettings.Android.applicationEntry = AndroidApplicationEntry.Activity;
+        PlayerSettings.Android.optimizedFramePacing = true;
+        PlayerSettings.SetMobileMTRendering(NamedBuildTarget.Android, true);
         PlayerSettings.SplashScreen.showUnityLogo = false;
         PlayerSettings.SplashScreen.show = false;
         if (PlayerSettings.SplashScreen.show || PlayerSettings.SplashScreen.showUnityLogo)
@@ -90,5 +93,28 @@ public static class SanguoAndroidBuild
         });
         if (report.summary.result != BuildResult.Succeeded)
             throw new BuildFailedException("Android build " + report.summary.result + " (" + report.summary.totalErrors + " errors).");
+    }
+}
+
+// Unity's Android player reads its own switch before the first managed scene.
+public sealed class AndroidStartupSettings : IPostGenerateGradleAndroidProject
+{
+    public int callbackOrder => 1000;
+
+    public void OnPostGenerateGradleAndroidProject(string path)
+    {
+        var manifest = Path.Combine(path, "src", "main", "AndroidManifest.xml");
+        var document = XDocument.Load(manifest);
+        XNamespace android = "http://schemas.android.com/apk/res/android";
+        var app = document.Root.Element("application");
+        var splash = app.Elements("meta-data")
+            .SingleOrDefault(entry => (string)entry.Attribute(android + "name") == "unity.splash-enable");
+        if (splash == null)
+        {
+            splash = new XElement("meta-data", new XAttribute(android + "name", "unity.splash-enable"));
+            app.Add(splash);
+        }
+        splash.SetAttributeValue(android + "value", "false");
+        document.Save(manifest);
     }
 }

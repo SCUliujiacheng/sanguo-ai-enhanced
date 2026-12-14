@@ -62,4 +62,16 @@ python -X utf8 scripts/generate_recruitment.py --output build/scenarios/Historic
 
 [src](../src) 仅提供本项目新写的三个辅助类，供审阅剧本读取、菜单字体与搜将规则。它们依赖原游戏和 Unity 的类型，不构成可独立编译的完整工程。
 
-完整 APK 还需要与对应游戏版本匹配的运行时补丁、程序集集成、资源嵌入、签名与设备验证。公开脚本目前只负责上述数据和字形生成；生成的 XML 或 PNG 不能直接安装。普通玩家请下载 [Releases](https://github.com/SCUliujiacheng/sanguo-ai-enhanced/releases) 中的 APK。
+完整 APK 还需要与对应游戏版本匹配的运行时补丁、程序集集成、资源嵌入、签名与设备验证。普通玩家请下载 [Releases](https://github.com/SCUliujiacheng/sanguo-ai-enhanced/releases) 中的 APK。
+
+## 检查 Android 启动画面
+
+[SanguoAndroidBuild.cs](unity/SanguoAndroidBuild.cs) 配置 Unity 6 Android 构建并更新 Gradle 工程的启动标志。[Resolution.cs](unity/Resolution.cs) 设置 Android 目标帧率，在进入游戏前结束仍在播放的 Unity 片头。
+
+对 **v1.10.3** 的签名安装包，可用 [verify_splash.py](unity/verify_splash.py) 读取合并后的 Android 清单和包内 Unity 设置。下面的例子需要 Python、UnityPy 1.25.3 和 Android SDK Build Tools 中的 `aapt`。请把第二个路径换成本机的 `aapt` 路径。
+
+```sh
+python scripts/unity/verify_splash.py sanguo-ai-enhanced-v1.10.3-arm64.apk /path/to/aapt
+```
+
+脚本要求版本号为 1.10.3，并核对 `unity.splash-enable`、`m_ShowUnitySplashScreen` 和 `m_ShowUnitySplashLogo` 均为关闭。验证实际画面还需要在设备上冷启动游戏。

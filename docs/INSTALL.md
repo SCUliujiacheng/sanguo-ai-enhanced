@@ -6,11 +6,11 @@
 
 手机上可能同时保留多个下载过的 APK。安装前核对完整文件名与 Release 版本，避免误装较早版本。如果发布页提供 SHA-256，可用本地文件校验工具核对下载文件。
 
-## v1.10.2 · Android ARM64
+## v1.10.3 · Android ARM64
 
-支持 64 位 ARM 应用的安卓手机选 **sanguo-ai-enhanced-v1.10.2-arm64.apk**。旧版在系统升级后出现 32 位应用提示时，也优先选此包。只支持 32 位应用的设备可继续下载 v1.10.0。[ARM64 安装包](https://github.com/SCUliujiacheng/sanguo-ai-enhanced/releases/download/v1.10.2/sanguo-ai-enhanced-v1.10.2-arm64.apk) · [32 位安装包](https://github.com/SCUliujiacheng/sanguo-ai-enhanced/releases/download/v1.10.0/sanguo-ai-enhanced-v1.10.0.apk)
+支持 64 位 ARM 应用的安卓手机选 **sanguo-ai-enhanced-v1.10.3-arm64.apk**。旧版在系统升级后出现 32 位应用提示时，也优先选此包。只支持 32 位应用的设备可继续下载 v1.10.0。[ARM64 安装包](https://github.com/SCUliujiacheng/sanguo-ai-enhanced/releases/download/v1.10.3/sanguo-ai-enhanced-v1.10.3-arm64.apk) · [32 位安装包](https://github.com/SCUliujiacheng/sanguo-ai-enhanced/releases/download/v1.10.0/sanguo-ai-enhanced-v1.10.0.apk)
 
-已有本项目版本的玩家，先备份重要战局，再打开下载的 APK 选择“更新”，保留原应用数据。若系统提示签名冲突，先核对旧版来源和新 APK 文件名，保留现有安装。更新后进“继续游戏”核对存档槽位、年份和势力。[本版启动与存档验证](RELEASE-v1.10.2.md)
+已有本项目版本的玩家，先备份重要战局，再打开下载的 APK 选择“更新”，保留原应用数据。若系统提示签名冲突，先核对旧版来源和新 APK 文件名，保留现有安装。更新后进“继续游戏”核对存档槽位、年份和势力。[本版启动、帧率与存档验证](RELEASE-v1.10.3.md)
 
 ## v1.10.0 测试版更新
 

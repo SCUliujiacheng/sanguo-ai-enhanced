@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SCUliujiacheng/sanguo-ai-enhanced/releases/download/v1.10.2/sanguo-ai-enhanced-v1.10.2-arm64.apk"><img src="docs/media/download-apk.svg" width="244" height="54" alt="下载 Android ARM64 安装包 v1.10.2"></a>
+  <a href="https://github.com/SCUliujiacheng/sanguo-ai-enhanced/releases/download/v1.10.3/sanguo-ai-enhanced-v1.10.3-arm64.apk"><img src="docs/media/download-apk.svg" width="244" height="54" alt="下载 Android ARM64 安装包 v1.10.3"></a>
 </p>
 
 <p align="center">
@@ -19,11 +19,11 @@
   <a href="https://github.com/SCUliujiacheng/sanguo-ai-enhanced/issues">反馈建议</a>
 </p>
 
-<p align="center"><sub>Android ARM64 · 当前测试版 1.10.2 · 非官方同人加强版</sub></p>
+<p align="center"><sub>Android ARM64 · 当前测试版 1.10.3 · 非官方同人加强版</sub></p>
 
-## v1.10.2 · 直接进入主菜单
+## v1.10.3 · 地图与战斗流畅度优化
 
-打开游戏后，加载完成即显示《三国群英传》主菜单。已安装 v1.10.1 的玩家可直接覆盖更新。[启动画面与存档验证](docs/RELEASE-v1.10.2.md)
+地图和手动战斗改为以 **60 帧/秒** 为目标。拖动地图时镜头跟随手指，交战时士兵跳过空列寻找目标。同步关闭了 Android 启动配置中的 Unity 片头。已安装 v1.10.2 的玩家可直接覆盖更新。[版本说明与测试结果](docs/RELEASE-v1.10.3.md)
 
 ## v1.10.1 · Android 64 位测试版
 
@@ -124,7 +124,7 @@
 
 ## 三步开始
 
-1. 支持 ARM64 的手机下载 **sanguo-ai-enhanced-v1.10.2-arm64.apk**。
+1. 支持 ARM64 的手机下载 **sanguo-ai-enhanced-v1.10.3-arm64.apk**。
 2. 已有本项目旧版时，先备份重要存档，再打开新 APK，选择系统的“更新”。[安装说明](docs/INSTALL.md)
 3. 选好时期，在难度页确认百分比，再选择君主。内政用“总内政”，配装用“自动分配”，迎战时可选择自动结算。
 
@@ -137,12 +137,12 @@
 | 功能怎么用、自动化处理到哪一步 | [功能与操作](docs/FEATURES.md) |
 | 想调整开局与人才规则 | [剧本配置](scenarios/README.md) · [生成工具](scripts/README.md) |
 | 这个版本改了什么 | [更新记录](CHANGELOG.md) |
-| 测过哪些内容 | [1.10.2 启动与存档验证](docs/RELEASE-v1.10.2.md) |
+| 测过哪些内容 | [1.10.3 帧率、启动与存档验证](docs/RELEASE-v1.10.3.md) |
 
 <details>
 <summary>验证范围与项目说明</summary>
 
-上一版 ARM64 架构迁移的验证情况见 [v1.10.1 说明](docs/RELEASE-v1.10.1.md)。上版玩法自动检查见 [v1.10.0 验证记录](docs/validation-v1.10.0.json)。
+ARM64 架构迁移的验证情况见 [v1.10.1 说明](docs/RELEASE-v1.10.1.md)。上版玩法自动检查见 [v1.10.0 验证记录](docs/validation-v1.10.0.json)。
 
 [1.4.1 的 248 项行为回归与 414 万次统计](docs/VALIDATION-v1.4.1.md)保留为历史验证记录，未计为本轮新测试。
 
